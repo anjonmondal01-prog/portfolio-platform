@@ -1,0 +1,4 @@
+import type { Metadata } from 'next'
+import { ExperimentView } from '@/components/visualizations/experiment-view'
+export const metadata: Metadata = { title: 'Orbital Mechanics' }
+export default function OrbitalMechanics() { return <><header className="page-header"><span className="eyebrow">Lab / celestial motion</span><h1>Orbital mechanics</h1><p>Explore a simplified circular orbit and adjust its time scale.</p></header><article className="detail-copy"><ExperimentView type="orbital-mechanics"/><h2>Newtonian context</h2><p>The two-body problem is governed by Newton’s law of gravitation. This scene shows a circular-orbit illustration with a controlled angular speed; it omits eccentricity, perturbations, and numerical integration, so it is not suitable for prediction or mission planning.</p></article></> }

@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.env
+.env.*
+!.env.example
+payload-types.ts
+public/media/
+playwright-report/
+test-results/
+.playwright-browsers/
+coverage/
+*.log

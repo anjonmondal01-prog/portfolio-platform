@@ -1,0 +1,4 @@
+import type { Metadata } from 'next'
+import { ExperimentView } from '@/components/visualizations/experiment-view'
+export const metadata: Metadata = { title: 'Quantum Circuit Explorer' }
+export default function QuantumCircuitExplorer() { return <><header className="page-header"><span className="eyebrow">Lab / quantum information</span><h1>Quantum circuit explorer</h1><p>A single-qubit educational model for state initialization, common gates, Bloch coordinates, and measurement.</p></header><article className="detail-copy"><ExperimentView type="quantum-circuit"/><h2>Model and limitations</h2><p>The state vector is represented with complex amplitudes. The interface applies Hadamard and Pauli X/Z gates and samples a computational-basis measurement. It is a small educational model, not quantum hardware or a multi-qubit simulator.</p></article></> }

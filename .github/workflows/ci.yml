@@ -1,0 +1,28 @@
+name: quality
+on:
+  push:
+  pull_request:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: portfolio/package-lock.json
+      - run: npm ci
+        working-directory: portfolio
+      - run: npm run lint
+        working-directory: portfolio
+      - run: npm run typecheck
+        working-directory: portfolio
+      - run: npm test
+        working-directory: portfolio
+      - run: npm run build
+        working-directory: portfolio
+        env:
+          PAYLOAD_SECRET: ci-only-not-a-production-secret-32-characters
+          NEXT_PUBLIC_SERVER_URL: http://localhost:3000
+          DATABASE_URL: postgres://ci:ci@127.0.0.1:5432/ci

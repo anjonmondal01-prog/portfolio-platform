@@ -1,0 +1,8 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { readBySlug } from '@/lib/cms'
+import { ExperimentView } from '@/components/visualizations/experiment-view'
+export const dynamic = 'force-dynamic'
+type Experiment = { title: string; slug: string; description?: string; visualizationType: string; mathematicalModel?: string; limitations?: string; parameters?: Record<string, number> }
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> { const { slug } = await params; const experiment = await readBySlug<Experiment>('experiments', slug); return experiment ? { title: experiment.title, description: experiment.description } : { title: 'Experiment' } }
+export default async function LabDetail({ params }: { params: Promise<{ slug: string }> }) { const { slug } = await params; const experiment = await readBySlug<Experiment>('experiments', slug); if (!experiment) notFound(); return <><header className="page-header"><span className="eyebrow">The lab / interactive model</span><h1>{experiment.title}</h1><p>{experiment.description}</p></header><article className="detail-copy"><h2>Interactive exploration</h2><ExperimentView type={experiment.visualizationType}/>{experiment.mathematicalModel && <section><h2>Mathematical model</h2><p>{experiment.mathematicalModel}</p></section>}{experiment.parameters && <section><h2>Parameters</h2><pre>{JSON.stringify(experiment.parameters, null, 2)}</pre></section>}<section><h2>Limitations</h2><p>{experiment.limitations || 'Limitations have not been documented for this experiment yet. Treat outputs as an educational illustration.'}</p></section></article></> }

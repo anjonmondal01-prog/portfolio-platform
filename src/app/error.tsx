@@ -1,0 +1,2 @@
+'use client'
+export default function ErrorPage({ reset }: { error: Error & { digest?: string }; reset: () => void }) { return <section className="page-header"><span className="eyebrow">Unexpected interruption</span><h1>That didn’t load.</h1><p>Try the page again. If the issue continues, the site administrator can review the server logs.</p><button className="button-primary" onClick={reset}>Try again</button></section> }
